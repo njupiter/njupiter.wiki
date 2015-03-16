@@ -1,9 +1,6 @@
 Component Overview
 ==================
 
-Introduction
-------------
-
 nJupiter is an open source umbrella of projects which aims to simplify
 the development of .NET applications. nJupiter offering a set of tools
 that you can use either independently or together with each other in
