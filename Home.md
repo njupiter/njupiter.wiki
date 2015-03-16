@@ -8,7 +8,7 @@ your own projects. Here is a brief overview of all the components
 currently in nJupiter (click on the heading for a deeper explanation of
 every component, and for examples how to use them):
 
-[nJupiter.Configuration](https://github.com/njupiter/njupiter/wiki/nJupiterConfiguration)
+[nJupiter.Configuration](https://github.com/njupiter/njupiter/wiki/nJupiter.Configuration)
 ------------------------
 
 Component for easy management of XML configuration files. It makes it
@@ -16,7 +16,7 @@ easy to fast add different configurations for your assemblies and
 components. Automatically adds file watchers to local files so
 configuration can be updated without restarting the application.
 
-[nJupiter.Abstraction.Logging](https://github.com/njupiter/njupiter/wiki/nJupiterAbstractionLogging)
+[nJupiter.Abstraction.Logging](https://github.com/njupiter/njupiter/wiki/nJupiter.Abstraction.Logging)
 ------------------------------
 
 nJupiter.Abstraction.Logging is an abstraction library which makes it
@@ -30,20 +30,20 @@ designed to be easy to use together with IoC-container where you can
 registered generically typed loggers that you easily can use via
 constructor injection.
 
-[nJupiter.DataAccess](https://github.com/njupiter/njupiter/wiki/nJupiterDataAccess)
+[nJupiter.DataAccess](https://github.com/njupiter/njupiter/wiki/nJupiter.DataAccess)
 ---------------------
 
 Data access facade for System.Data especially written to make it easier
 to create and call commands and to handle transactions.
 
-[nJupiter.DataAccess.Ldap](https://github.com/njupiter/njupiter/wiki/nJupiterDataAccessLdap)
+[nJupiter.DataAccess.Ldap](https://github.com/njupiter/njupiter/wiki/nJupiter.DataAccess.Ldap)
 --------------------------
 
 Component containing a generic MembershipProvider and RoleProvider for
 LDAP . These providers has been tested with Microsoft Active Directory,
 Novell eDirectory and IBM Lotus Domino / IBM Tivoli Directory Server.
 
-[nJupiter.DataAccess.Users](https://github.com/njupiter/njupiter/wiki/nJupiterDataAccessUsers)
+[nJupiter.DataAccess.Users](https://github.com/njupiter/njupiter/wiki/nJupiter.DataAccess.Users)
 ---------------------------
 
 A component to manage users and user data. It can handle complex
@@ -58,7 +58,7 @@ ProfileProvider and MembershipProvider implementations, for example the
 HybridMembershipProvider that makes it possible to wrap another
 MembershipProvider with a database user.
 
-[nJupiter.Globalization](https://github.com/njupiter/njupiter/wiki/nJupiterGlobalization)
+[nJupiter.Globalization](https://github.com/njupiter/njupiter/wiki/nJupiter.Globalization)
 ------------------------
 
 A small component that contains a date handler to manage week numbers
@@ -67,13 +67,13 @@ that can easly be configured via nJupiter.Configuration in the
 [System.config](https://github.com/njupiter/njupiter/blob/master/Development/Shared%20Resources/Config/System.config)
 file.
 
-[nJupiter.Net.Mail](https://github.com/njupiter/njupiter/wiki/nJupiterNetMail)
+[nJupiter.Net.Mail](https://github.com/njupiter/njupiter/wiki/nJupiter.Net.Mail)
 -------------------
 
 Very simple and small implementation of an SMTP client and Standard Arpa
 Internet Message defined in RFC822.
 
-[nJupiter.Text.SimpleTextParser](https://github.com/njupiter/njupiter/wiki/nJupiterTextSimpleTextParser)
+[nJupiter.Text.SimpleTextParser](https://github.com/njupiter/njupiter/wiki/nJupiter.Text.SimpleTextParser)
 --------------------------------
 
 A very simple text parser that currently contains implementations to
@@ -83,14 +83,14 @@ interface. The component currently has example configuration for
 converting BBCode to XHTML (look in
 [nJupiter.Text.SimpleTextParser.config](https://github.com/njupiter/njupiter/blob/master/Development/Shared%20Resources/Config/nJupiter.Text.SimpleTextParser.config)).
 
-[nJupiter.Web](https://github.com/njupiter/njupiter/wiki/nJupiterWeb)
+[nJupiter.Web](https://github.com/njupiter/njupiter/wiki/nJupiter.Web)
 --------------
 
 Contains methods for easier management of query strings, accepted types,
 mime type objects and permanent redirects. Some of these will probably
 be obsolete as a result of new versions of. NET.
 
-[nJupiter.Web.UI](https://github.com/njupiter/njupiter/wiki/nJupiterWebUI)
+[nJupiter.Web.UI](https://github.com/njupiter/njupiter/wiki/nJupiter.Web.UI)
 -----------------
 
 Contains Control Adapters for striping ugly content that ASP.NET is
@@ -101,7 +101,7 @@ also have extended functionality for registering scripts to your page
 and to find controls by type rather than name and also a set of string
 constants that contains the most commonly used HTML entities.
 
-[nJupiter.Web.Syndication](https://github.com/njupiter/njupiter/wiki/nJupiterWebSyndication)
+[nJupiter.Web.Syndication](https://github.com/njupiter/njupiter/wiki/nJupiter.Web.Syndication)
 --------------------------
 
 Contains a Feed Reader for parsing RSS (version 0.9 to 2.0) and Atom
@@ -109,7 +109,7 @@ into an object model, also contains writers for RSS 2.0 and Atom. Can be
 very handy if you very easily want to programatically create or read a
 stream with an RSS or Atom feed.
 
-[nJupiter.Web.UI.EmailObfuscator](https://github.com/njupiter/njupiter/wiki/nJupiterWebUIEmailObfuscator)
+[nJupiter.Web.UI.EmailObfuscator](https://github.com/njupiter/njupiter/wiki/nJupiter.Web.UI.EmailObfuscator)
 ---------------------------------
 
 An HttpModule that adds an HttpResponse Filter that obfuscates all email
