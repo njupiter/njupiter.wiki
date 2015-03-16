@@ -438,8 +438,7 @@ feature off by setting the `membershipUserWrappingEnabled`-element to
 false. This can for example be a good idea if you are planning to use
 the ASP.NET Web Site Administration Tool to access users and roles, but
 do not want to put the nJupiter.DataAccess.Ldap.dll file in the GAC
-(read more about this in the [nJupiterDataAccessLdap\#Troubleshooting
-Troubleshooting]. If you leave this element out the default will be
+(read more about this in the [Troubleshooting](https://github.com/njupiter/njupiter/wiki/nJupiter.DataAccess.Ldap#troubleshooting). If you leave this element out the default will be
 true. Here is an example how to disable wrapping of the MembershipUser:
 
 ```xml
