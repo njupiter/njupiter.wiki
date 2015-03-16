@@ -47,24 +47,20 @@ shall look in to find config files, you can do this in your app.config
 or web.config. If you want to do this the first thing you have to do is
 to add a configuration section
 
-```
-<configSections>
-   <section name="nJupiterConfiguration"
-            type="nJupiter.Configuration.nJupiterConfigurationSectionHandler, nJupiter.Configuration" />
-</configSections>
-```
+    <configSections>
+       <section name="nJupiterConfiguration"
+                type="nJupiter.Configuration.nJupiterConfigurationSectionHandler, nJupiter.Configuration" />
+    </configSections>
 
 You then have to add configuration that tells nJupiter.Configuration
 where to look for configuration files:
 
-```
-<nJupiterConfiguration>
-   <configDirectories configSuffix=".config" loadAllConfigFilesOnInit="false">
-      <configDirectory value="~/Config"/>
-      <configDirectory value="c:\MyOtherConfigs"/>      
-   </configDirectories>
-</nJupiterConfiguration>
-```
+    <nJupiterConfiguration>
+       <configDirectories configSuffix=".config" loadAllConfigFilesOnInit="false">
+          <configDirectory value="~/Config"/>
+          <configDirectory value="c:\MyOtherConfigs"/>      
+       </configDirectories>
+    </nJupiterConfiguration>
 
 Notice that folders that are explicitly defined is not loaded
 recursively. Also notice that you here can specify a different extension
@@ -103,9 +99,7 @@ The first thing you have to do is to get an instance of the
 IConfigRepository. The default instance can be accessed via
 ConfigRepository. Instance like this:
 
-```
-IConfigRepository configRepository = ConfigRepository.Instance;
-```
+    IConfigRepository configRepository = ConfigRepository.Instance;
 
 The next thing you have to do is to create a configuration file and put
 it in one of your configuration directories that you have configured
@@ -114,9 +108,7 @@ configuration based on the name of the calling assembly. If you want to
 load a configuration file that have the same name as the calling
 assembly you use the GetConfig without any input parameters, like this:
 
-```
-IConfig config = configRepository.GetConfig();
-```
+    IConfig config = configRepository.GetConfig();
 
 If you for example have an assembly whose name is MyAssembly.dll this
 code will return a config object that contains configuration from the
@@ -125,26 +117,20 @@ configuration file with the name MyAssembly.config.
 If you want to get the configuration object for another assembly than
 the calling one you can call the GetConfig-method with an assembly:
 
-```
-IConfig config = configRepository.GetConfig(typeof(MyClass).Assembly);
-```
+    IConfig config = configRepository.GetConfig(typeof(MyClass).Assembly);
 
 You can also get configuration from a configuration file with a custom
 name by just passing a string to the GetConfig-method. The following
 example will return a config object from the file
 MyConfiguration.config:
 
-```
-IConfig config = configRepository.GetConfig("MyConfiguration");
-```
+    IConfig config = configRepository.GetConfig("MyConfiguration");
 
 For application wide configuration not bound to a specific assembly
 nJupiter.Configuration also have a configuration file with the fixed
 name System.config. This configuration file can be fetched like this:
 
-```
-IConfig systemConfig = configRepository.GetSystemConfig()
-```
+    IConfig systemConfig = configRepository.GetSystemConfig()
 
 If no configuration with the correct name is found an
 ConfigurationException will be thrown. All the above methods also have
@@ -156,7 +142,6 @@ So now, lets take a look how to read some config values. First we have
 to add some configuration to our configuration file. Let us say that we
 add the following XML to our config file:
 
-```
 <configuration>
    <myConfigSection>
       <myConfigElement myInteger="242" value="myValue">
@@ -168,22 +153,19 @@ add the following XML to our config file:
       <anotherConfigElement myAttribute="false">Goodbye World</anotherConfigElement>
    </myConfigSection>
 </configuration>
-```
 
 And here is some examples of how to get some config values from that
 XML:
 
-```
-IConfig config = configRepository.GetConfig();
-//return the string "myValue"
-string myValue = config.GetValue("myConfigSection", "myConfigElement");
-//return the integer 242
-int myAttriubte = config.GetAttribute<int>("myConfigSection", "myConfigElement", "myInteger");
-//return a string array with the strings "String 1", "String 2" and "String 3".
-string[] myArray = config.GetValueArray("myConfigSection/myConfigElement", "myString");
- //return the string "Hello World"
-string helloWorld = config.GetValue("myConfigSection", "anotherConfigElement[@myAttribute='true']");
-```
+    IConfig config = configRepository.GetConfig();
+    //return the string "myValue"
+    string myValue = config.GetValue("myConfigSection", "myConfigElement");
+    //return the integer 242
+    int myAttriubte = config.GetAttribute<int>("myConfigSection", "myConfigElement", "myInteger");
+    //return a string array with the strings "String 1", "String 2" and "String 3".
+    string[] myArray = config.GetValueArray("myConfigSection/myConfigElement", "myString");
+     //return the string "Hello World"
+    string helloWorld = config.GetValue("myConfigSection", "anotherConfigElement[@myAttribute='true']");
 
 The GetValue-methods takes a key and/or a section as input paramters,
 where the section is the path to the element you want to get and the key
@@ -205,18 +187,14 @@ GetAttributeArray methods all support generics and can parse all types
 that have a System.ComponentModel.TypeDescriptor-converter (which means
 almost all primitive generic types like boolean, date, int etc).
 
-```
-DateTime myDate = config.GetValue<DateTime>("myDate");
-bool myBool = config.GetAttribute<bool>("myElement", "boolAttribute");
-int  myInt = config.GetValue<int>("myInt");
-```
+    DateTime myDate = config.GetValue<DateTime>("myDate");
+    bool myBool = config.GetAttribute<bool>("myElement", "boolAttribute");
+    int  myInt = config.GetValue<int>("myInt");
 
 You can also always operate directly on the XML associated by the
 configuration by accessing it through the ConfigXML property like this:
 
-```
-System.Xml.XmlElement xmlElement = config.ConfigXml;
-```
+    System.Xml.XmlElement xmlElement = config.ConfigXml;
 
 If you want to operate on a smaller set of the configuration you can
 also get a config object for just a part of the XML by using the
@@ -234,29 +212,27 @@ the configuration object is updated you can do this by subscribing to
 the Discarded event on the original configuration object, like in the
 example below:
 
-```
-public class CurrentForumId {
-   
-   private readonly IConfigRepository configRepository;
-   private int defaultForumId;
+    public class CurrentForumId {
+       
+       private readonly IConfigRepository configRepository;
+       private int defaultForumId;
 
-   public ForumLoder(IConfigRepository configRepository) {
-      this.configRepository = configRepository;
-      this.Configure(null, EventArgs.Empty);
-   }
-   
-   public int Id{ get{ return defaultForumId; } }
+       public ForumLoder(IConfigRepository configRepository) {
+          this.configRepository = configRepository;
+          this.Configure(null, EventArgs.Empty);
+       }
+       
+       public int Id{ get{ return defaultForumId; } }
 
-   private void Configure(object sender, EventArgs e) {
-      var config = sender as IConfig;
-      if(config != null){
-            config.Discarded -= this.Configure;
-      }
-      config = configRepository.GetConfig();
-      if (config != null) {
-        defaultForumId = config.GetValue<int>("community/general", "defaultForumId");
-        config.Discarded += this.Configure;
-      }
-   }
-}
-```
+       private void Configure(object sender, EventArgs e) {
+          var config = sender as IConfig;
+          if(config != null){
+                config.Discarded -= this.Configure;
+          }
+          config = configRepository.GetConfig();
+          if (config != null) {
+            defaultForumId = config.GetValue<int>("community/general", "defaultForumId");
+            config.Discarded += this.Configure;
+          }
+       }
+    }
