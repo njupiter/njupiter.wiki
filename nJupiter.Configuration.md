@@ -1,6 +1,3 @@
-nJupiter.Configuration
-======================
-
 nJupiter.Configuration is a lightweight component for easy management of
 XML configuration files. It makes it easy to fast add different
 configurations for your assemblies and components. It automatically adds
