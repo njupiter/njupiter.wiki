@@ -142,17 +142,17 @@ So now, lets take a look how to read some config values. First we have
 to add some configuration to our configuration file. Let us say that we
 add the following XML to our config file:
 
-<configuration>
-   <myConfigSection>
-      <myConfigElement myInteger="242" value="myValue">
-         <myString>String 1</myString>
-         <myString>String 2</myString>
-         <myString>String 3</myString>
-      </myConfigElement>
-      <anotherConfigElement myAttribute="true">Hello World</anotherConfigElement>
-      <anotherConfigElement myAttribute="false">Goodbye World</anotherConfigElement>
-   </myConfigSection>
-</configuration>
+    <configuration>
+       <myConfigSection>
+          <myConfigElement myInteger="242" value="myValue">
+             <myString>String 1</myString>
+             <myString>String 2</myString>
+             <myString>String 3</myString>
+          </myConfigElement>
+          <anotherConfigElement myAttribute="true">Hello World</anotherConfigElement>
+          <anotherConfigElement myAttribute="false">Goodbye World</anotherConfigElement>
+       </myConfigSection>
+    </configuration>
 
 And here is some examples of how to get some config values from that
 XML:
